@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b680e014dfb3850a8d2e957eec6f996b {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    
+                <style>
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                </style>
+            
+</head>
+<body>
+    
+    
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var mapEl = document.querySelector('.folium-map');
+        var mapId = mapEl.id;
+        var checkMap = setInterval(function() {
+            if (window[mapId] || window['map_' + mapId]) {
+                clearInterval(checkMap);
+                var theMap = window[mapId] || window['map_' + mapId];
+                L.Control.geocoder({
+                    defaultMarkGeocode: false,
+                    position: 'topright',
+                    placeholder: 'Search city or place...',
+                    collapsed: false,
+                }).on('markgeocode', function(e) {
+                    var bbox = e.geocode.bbox;
+                    theMap.fitBounds(bbox);
+                    L.marker(e.geocode.center).addTo(theMap).bindPopup(e.geocode.name).openPopup();
+                }).addTo(theMap);
+            }
+        }, 100);
+    });
+</script>
+    
+            <div class="folium-map" id="map_b680e014dfb3850a8d2e957eec6f996b" ></div>
+        
+
+    <div id="health-sidebar" style="
+        position: fixed; 
+        top: 10px; 
+        left: 50px; 
+        width: 380px; 
+        height: 85%; 
+        background: rgba(255, 255, 255, 0.95); 
+        z-index: 1000; 
+        overflow-y: auto; 
+        padding: 15px; 
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        border-radius: 8px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    ">
+        <h2 style="margin-top: 0; color: #2e7d32;">🌿 Crop Health Report</h2>
+        
+        <div style="margin-bottom: 20px; text-align: center;">
+            <h4 style="margin-bottom: 5px;">NDVI Analysis Plot</h4>
+            <img src="ndvi_plot.png" alt="NDVI Plot" style="width: 100%; border-radius: 4px; border: 1px solid #ccc;">
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <thead>
+                <tr style="background: #2e7d32; color: white;">
+                    <th style="border: 1px solid #ccc; padding: 6px;">Zone</th>
+                    <th style="border: 1px solid #ccc; padding: 6px;">NDVI</th>
+                    <th style="border: 1px solid #ccc; padding: 6px;">Health</th>
+                    <th style="border: 1px solid #ccc; padding: 6px;">Suggestions</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr class="Moderate">
+            <td>(0,0)</td>
+            <td>0.355</td>
+            <td>Moderate</td>
+            <td><ul><li>🌱 Inspect roots for signs of mild stress or browning.</li><li>💊 Consider applying mild biostimulants.</li><li>🚿 Ensure even water distribution across the zone.</li></ul></td>
+        </tr>
+        
+            </tbody>
+        </table>
+        <style>
+            .Bad { background-color: #ffd6d6; color: #b71c1c; }
+            .Moderate { background-color: #fff5cc; color: #f57f17; }
+            .Good { background-color: #d6ffd6; color: #1b5e20; }
+            #health-sidebar::-webkit-scrollbar { width: 8px; }
+            #health-sidebar::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        </style>
+        <button onclick="document.getElementById('health-sidebar').style.display='none'" style="
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        ">Close Dashboard</button>
+    </div>
+    
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var checkMap = setInterval(function() {
+                if (window['map_b680e014dfb3850a8d2e957eec6f996b']) {
+                    clearInterval(checkMap);
+                    var theMap = window['map_b680e014dfb3850a8d2e957eec6f996b'];
+                    var smiLayer = L.imageOverlay(
+                        'smi_overlay.png',
+                        [[18.526541, 73.882516], [18.526763, 73.88272]],
+                        { opacity: 0.7, interactive: true }
+                    );
+                    smiLayer.addTo(theMap);
+                    
+                    // Add to layer control if it exists
+                    if (window['layer_control_13fec78fa8d1293cf904447af4741fcb']) {
+                        window['layer_control_13fec78fa8d1293cf904447af4741fcb'].addOverlay(smiLayer, "SMI Layer");
+                    } else if (typeof layer_control_13fec78fa8d1293cf904447af4741fcb !== 'undefined') {
+                        layer_control_13fec78fa8d1293cf904447af4741fcb.addOverlay(smiLayer, "SMI Layer");
+                    }
+                }
+            }, 100);
+        });
+    </script>
+    
+</body>
+<script>
+    
+    
+            var map_b680e014dfb3850a8d2e957eec6f996b = L.map(
+                "map_b680e014dfb3850a8d2e957eec6f996b",
+                {
+                    center: [18.526652, 73.88261800000001],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b3d646b3fcf1e369cb71ea83b8127c79 = L.tileLayer(
+                "https://mt1.google.com/vt/lyrs=y\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Google Hybrid",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_b3d646b3fcf1e369cb71ea83b8127c79.addTo(map_b680e014dfb3850a8d2e957eec6f996b);
+        
+    
+            map_b680e014dfb3850a8d2e957eec6f996b.fitBounds(
+                [[18.526541, 73.882516], [18.526763, 73.88272]],
+                {}
+            );
+        
+    
+        function geo_json_d95db9f0f9cce4497725a25c27d6b038_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "red", "fillColor": "none", "weight": 2};
+            }
+        }
+
+        function geo_json_d95db9f0f9cce4497725a25c27d6b038_onEachFeature(feature, layer) {
+            layer.on({
+            });
+        };
+        var geo_json_d95db9f0f9cce4497725a25c27d6b038 = L.geoJson(null, {
+                onEachFeature: geo_json_d95db9f0f9cce4497725a25c27d6b038_onEachFeature,
+            
+                style: geo_json_d95db9f0f9cce4497725a25c27d6b038_styler,
+            ...{
+}
+        });
+
+        function geo_json_d95db9f0f9cce4497725a25c27d6b038_add (data) {
+            geo_json_d95db9f0f9cce4497725a25c27d6b038
+                .addData(data);
+        }
+            geo_json_d95db9f0f9cce4497725a25c27d6b038_add({"features": [{"geometry": {"coordinates": [[[73.882516, 18.526541], [73.882516, 18.526763], [73.88272, 18.526763], [73.88272, 18.526541], [73.882516, 18.526541]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_d95db9f0f9cce4497725a25c27d6b038.addTo(map_b680e014dfb3850a8d2e957eec6f996b);
+        
+    
+            var image_overlay_ae25459350a590e046cec1bc925a15f2 = L.imageOverlay(
+                "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjEwLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvc2/+5QAAAAlwSFlzAAAPYQAAD2EBqD+naQAAABtJREFUeJxjSNiV+H8pg9p/RoYM8/9Xjr5nAABKTwhsBgfLugAAAABJRU5ErkJggg==",
+                [[18.526541, 73.882516], [18.526763, 73.88272]],
+                {
+  "opacity": 0.7,
+  "interactive": true,
+}
+            );
+        
+    
+            image_overlay_ae25459350a590e046cec1bc925a15f2.addTo(map_b680e014dfb3850a8d2e957eec6f996b);
+        
+    
+            var layer_control_13fec78fa8d1293cf904447af4741fcb_layers = {
+                base_layers : {
+                    "https://mt1.google.com/vt/lyrs=y\u0026x={x}\u0026y={y}\u0026z={z}" : tile_layer_b3d646b3fcf1e369cb71ea83b8127c79,
+                },
+                overlays :  {
+                    "Selection Area" : geo_json_d95db9f0f9cce4497725a25c27d6b038,
+                    "NDVI Layer" : image_overlay_ae25459350a590e046cec1bc925a15f2,
+                },
+            };
+            let layer_control_13fec78fa8d1293cf904447af4741fcb = L.control.layers(
+                layer_control_13fec78fa8d1293cf904447af4741fcb_layers.base_layers,
+                layer_control_13fec78fa8d1293cf904447af4741fcb_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_b680e014dfb3850a8d2e957eec6f996b);
+
+        
+</script>
+</html>

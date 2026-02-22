@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_77cb41a7ba41c80c68b3b4934287ada6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    
+                <style>
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                </style>
+            
+</head>
+<body>
+    
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var mapEl = document.querySelector('.folium-map');
+        var mapId = mapEl.id;
+        var checkMap = setInterval(function() {
+            if (window[mapId] || window['map_' + mapId]) {
+                clearInterval(checkMap);
+                var theMap = window[mapId] || window['map_' + mapId];
+                L.Control.geocoder({
+                    defaultMarkGeocode: false,
+                    position: 'topright',
+                    placeholder: 'Search city or place...',
+                    collapsed: false,
+                }).on('markgeocode', function(e) {
+                    var bbox = e.geocode.bbox;
+                    theMap.fitBounds(bbox);
+                    L.marker(e.geocode.center).addTo(theMap).bindPopup(e.geocode.name).openPopup();
+                }).addTo(theMap);
+            }
+        }, 100);
+    });
+</script>
+    
+            <div class="folium-map" id="map_77cb41a7ba41c80c68b3b4934287ada6" ></div>
+        
+
+    <div id="health-sidebar" style="
+        position: fixed; 
+        top: 10px; 
+        left: 50px; 
+        width: 380px; 
+        height: 85%; 
+        background: rgba(255, 255, 255, 0.95); 
+        z-index: 1000; 
+        overflow-y: auto; 
+        padding: 15px; 
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        border-radius: 8px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    ">
+        <h2 style="margin-top: 0; color: #2e7d32;">🌿 Crop Health Report</h2>
+        
+        <div style="margin-bottom: 20px; text-align: center;">
+            <h4 style="margin-bottom: 5px;">NDVI Analysis Plot</h4>
+            <img src="ndvi_plot.png" alt="NDVI Plot" style="width: 100%; border-radius: 4px; border: 1px solid #ccc;">
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <thead>
+                <tr style="background: #2e7d32; color: white;">
+                    <th style="border: 1px solid #ccc; padding: 6px;">Zone</th>
+                    <th style="border: 1px solid #ccc; padding: 6px;">NDVI</th>
+                    <th style="border: 1px solid #ccc; padding: 6px;">Health</th>
+                    <th style="border: 1px solid #ccc; padding: 6px;">Suggestions</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr class="Good">
+            <td>(0,0)</td>
+            <td>0.601</td>
+            <td>Good</td>
+            <td><ul><li>🧱 Ensure perimeter fences are intact to keep wildlife out.</li><li>🧪 Check for signs of nutrient toxicity or over-fixing.</li><li>🌡️ Check for early signs of canopy humidity issues.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(10,0)</td>
+            <td>0.77</td>
+            <td>Good</td>
+            <td><ul><li>🐛 Monitor for secondary pest outbreaks.</li><li>👷 Review worker safety and field hygiene protocols.</li><li>🚰 Inspect irrigation emitters for minor clogs.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(20,0)</td>
+            <td>0.819</td>
+            <td>Good</td>
+            <td><ul><li>🐛 Monitor for secondary pest outbreaks.</li><li>🧬 Conduct tissue testing for micro-nutrient levels.</li><li>🧪 Check for signs of nutrient toxicity or over-fixing.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(30,0)</td>
+            <td>0.626</td>
+            <td>Good</td>
+            <td><ul><li>🧴 Ensure clean equipment to prevent disease transfer.</li><li>✂️ Prune dense foliage to improve airflow and light.</li><li>🚿 Ensure proper field drainage to prevent waterlogging.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(40,0)</td>
+            <td>0.478</td>
+            <td>Moderate</td>
+            <td><ul><li>� Apply calcium-boron sprays for cell wall strength.</li><li>🌱 Inspect roots for signs of mild stress or browning.</li><li>☁️ Evaluate the impact of recent adverse weather events.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(0,10)</td>
+            <td>0.53</td>
+            <td>Good</td>
+            <td><ul><li>📝 Keep records updated with high-yield variables.</li><li>🍂 Use mulch to conserve moisture and suppress weeds.</li><li>🐛 Monitor for secondary pest outbreaks.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(10,10)</td>
+            <td>0.755</td>
+            <td>Good</td>
+            <td><ul><li>🍂 Use mulch to conserve moisture and suppress weeds.</li><li>🧪 Check for signs of nutrient toxicity or over-fixing.</li><li>🐛 Monitor for secondary pest outbreaks.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(20,10)</td>
+            <td>0.826</td>
+            <td>Good</td>
+            <td><ul><li>🎉 Celebrate a healthy crop with your farming team!</li><li>✂️ Prune dense foliage to improve airflow and light.</li><li>🧬 Conduct tissue testing for micro-nutrient levels.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(30,10)</td>
+            <td>0.547</td>
+            <td>Good</td>
+            <td><ul><li>📝 Keep records updated with high-yield variables.</li><li>🧴 Ensure clean equipment to prevent disease transfer.</li><li>🚰 Inspect irrigation emitters for minor clogs.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(40,10)</td>
+            <td>0.478</td>
+            <td>Moderate</td>
+            <td><ul><li>🍄 Check for signs of early fungal infections.</li><li>🐞 Introduce beneficial insects (e.g., ladybugs) for control.</li><li>🧪 Test soil pH to ensure optimal nutrient availability.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(0,20)</td>
+            <td>0.529</td>
+            <td>Good</td>
+            <td><ul><li>🦠 Maintain healthy microbial activity in the soil.</li><li>✂️ Prune dense foliage to improve airflow and light.</li><li>🚧 Maintain buffer zones to prevent pest encroachment.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(10,20)</td>
+            <td>0.768</td>
+            <td>Good</td>
+            <td><ul><li>🧪 Check for signs of nutrient toxicity or over-fixing.</li><li>⛱️ Use protective covers for sensitive high-value crops.</li><li>🐛 Monitor for secondary pest outbreaks.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(20,20)</td>
+            <td>0.68</td>
+            <td>Good</td>
+            <td><ul><li>🧪 Check for signs of nutrient toxicity or over-fixing.</li><li>🌬️ Schedule routine soil aeration or tilling.</li><li>✂️ Prune dense foliage to improve airflow and light.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(30,20)</td>
+            <td>0.515</td>
+            <td>Good</td>
+            <td><ul><li>🐛 Monitor for secondary pest outbreaks.</li><li>✂️ Prune dense foliage to improve airflow and light.</li><li>🚰 Inspect irrigation emitters for minor clogs.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(40,20)</td>
+            <td>0.409</td>
+            <td>Moderate</td>
+            <td><ul><li>🌱 Inspect roots for signs of mild stress or browning.</li><li>🐀 Check for evidence of rodents or burrowing animals.</li><li>⛏️ Loosen compacted soil around plant bases.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(0,30)</td>
+            <td>0.52</td>
+            <td>Good</td>
+            <td><ul><li>🍂 Use mulch to conserve moisture and suppress weeds.</li><li>🐛 Monitor for secondary pest outbreaks.</li><li>🌡️ Check for early signs of canopy humidity issues.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(10,30)</td>
+            <td>0.677</td>
+            <td>Good</td>
+            <td><ul><li>🧱 Ensure perimeter fences are intact to keep wildlife out.</li><li>🌱 Monitor soil moisture at root level regularly.</li><li>🚧 Maintain buffer zones to prevent pest encroachment.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(20,30)</td>
+            <td>0.55</td>
+            <td>Good</td>
+            <td><ul><li>🦠 Maintain healthy microbial activity in the soil.</li><li>🧱 Ensure perimeter fences are intact to keep wildlife out.</li><li>🚧 Maintain buffer zones to prevent pest encroachment.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(30,30)</td>
+            <td>0.412</td>
+            <td>Moderate</td>
+            <td><ul><li>⛏️ Loosen compacted soil around plant bases.</li><li>✂️ Prune yellowed or stressed leaves immediately.</li><li>🌿 Remove competing weeds manually.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(40,30)</td>
+            <td>0.38</td>
+            <td>Moderate</td>
+            <td><ul><li>🚿 Ensure even water distribution across the zone.</li><li>🌿 Apply a nitrogen-based foliar spray for a quick boost.</li><li>🧴 Use organic neem oil spray for broad-spectrum prevention.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(0,40)</td>
+            <td>0.472</td>
+            <td>Moderate</td>
+            <td><ul><li>🐀 Check for evidence of rodents or burrowing animals.</li><li>🍃 Supplement with seaweed extracts to reduce stress.</li><li>🌡️ Monitor temperature and humidity levels closely.</li></ul></td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(10,40)</td>
+            <td>0.546</td>
+            <td>Good</td>
+            <td><ul><li>🧴 Ensure clean equipment to prevent disease transfer.</li><li>🍂 Use mulch to conserve moisture and suppress weeds.</li><li>🎉 Celebrate a healthy crop with your farming team!</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(20,40)</td>
+            <td>0.405</td>
+            <td>Moderate</td>
+            <td><ul><li>🌡️ Monitor temperature and humidity levels closely.</li><li>👀 Increase field scouting frequency to every two days.</li><li>💊 Consider applying mild biostimulants.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(30,40)</td>
+            <td>0.413</td>
+            <td>Moderate</td>
+            <td><ul><li>🌱 Inspect roots for signs of mild stress or browning.</li><li>🐞 Introduce beneficial insects (e.g., ladybugs) for control.</li><li>� Apply calcium-boron sprays for cell wall strength.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(40,40)</td>
+            <td>0.498</td>
+            <td>Moderate</td>
+            <td><ul><li>🍄 Check for signs of early fungal infections.</li><li>🧪 Adjust fertilizer to address specific deficiencies.</li><li>🌡️ Monitor temperature and humidity levels closely.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(0,50)</td>
+            <td>0.407</td>
+            <td>Moderate</td>
+            <td><ul><li>💊 Consider applying mild biostimulants.</li><li>✂️ Prune yellowed or stressed leaves immediately.</li><li>🧪 Test soil pH to ensure optimal nutrient availability.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(10,50)</td>
+            <td>0.384</td>
+            <td>Moderate</td>
+            <td><ul><li>💊 Consider applying mild biostimulants.</li><li>🌿 Remove competing weeds manually.</li><li>🍄 Check for signs of early fungal infections.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(20,50)</td>
+            <td>0.363</td>
+            <td>Moderate</td>
+            <td><ul><li>👀 Increase field scouting frequency to every two days.</li><li>🧪 Adjust fertilizer to address specific deficiencies.</li><li>🌿 Remove competing weeds manually.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(30,50)</td>
+            <td>0.399</td>
+            <td>Moderate</td>
+            <td><ul><li>💊 Consider applying mild biostimulants.</li><li>🧪 Test soil pH to ensure optimal nutrient availability.</li><li>☀️ Improve sunlight penetration by adjusting nearby covers.</li></ul></td>
+        </tr>
+        
+        <tr class="Moderate">
+            <td>(40,50)</td>
+            <td>0.411</td>
+            <td>Moderate</td>
+            <td><ul><li>🍄 Check for signs of early fungal infections.</li><li>💧 Increase irrigation frequency by 10-15%.</li><li>� Apply calcium-boron sprays for cell wall strength.</li></ul></td>
+        </tr>
+        
+            </tbody>
+        </table>
+        <style>
+            .Bad { background-color: #ffd6d6; color: #b71c1c; }
+            .Moderate { background-color: #fff5cc; color: #f57f17; }
+            .Good { background-color: #d6ffd6; color: #1b5e20; }
+            #health-sidebar::-webkit-scrollbar { width: 8px; }
+            #health-sidebar::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        </style>
+        <button onclick="document.getElementById('health-sidebar').style.display='none'" style="
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        ">Close Dashboard</button>
+    </div>
+    
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var checkMap = setInterval(function() {
+                if (window['map_77cb41a7ba41c80c68b3b4934287ada6']) {
+                    clearInterval(checkMap);
+                    var theMap = window['map_77cb41a7ba41c80c68b3b4934287ada6'];
+                    var smiLayer = L.imageOverlay(
+                        'smi_overlay.png',
+                        [[18.636224, 73.887091], [18.641448, 73.891661]],
+                        { opacity: 0.7, interactive: true }
+                    );
+                    smiLayer.addTo(theMap);
+                    
+                    // Add to layer control if it exists
+                    if (window['layer_control_4767199e2d972f47fc68dec14f0b1970']) {
+                        window['layer_control_4767199e2d972f47fc68dec14f0b1970'].addOverlay(smiLayer, "SMI Layer");
+                    } else if (typeof layer_control_4767199e2d972f47fc68dec14f0b1970 !== 'undefined') {
+                        layer_control_4767199e2d972f47fc68dec14f0b1970.addOverlay(smiLayer, "SMI Layer");
+                    }
+                }
+            }, 100);
+        });
+    </script>
+    
+</body>
+<script>
+    
+    
+            var map_77cb41a7ba41c80c68b3b4934287ada6 = L.map(
+                "map_77cb41a7ba41c80c68b3b4934287ada6",
+                {
+                    center: [18.638835999999998, 73.889376],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f52cd6b6e04744cdbf39862e854523f9 = L.tileLayer(
+                "https://mt1.google.com/vt/lyrs=y\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Google Hybrid",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f52cd6b6e04744cdbf39862e854523f9.addTo(map_77cb41a7ba41c80c68b3b4934287ada6);
+        
+    
+            map_77cb41a7ba41c80c68b3b4934287ada6.fitBounds(
+                [[18.636224, 73.887091], [18.641448, 73.891661]],
+                {}
+            );
+        
+    
+        function geo_json_cbd1902f6d8c0de5f0ded048cdb8bdc9_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "red", "fillColor": "none", "weight": 2};
+            }
+        }
+
+        function geo_json_cbd1902f6d8c0de5f0ded048cdb8bdc9_onEachFeature(feature, layer) {
+            layer.on({
+            });
+        };
+        var geo_json_cbd1902f6d8c0de5f0ded048cdb8bdc9 = L.geoJson(null, {
+                onEachFeature: geo_json_cbd1902f6d8c0de5f0ded048cdb8bdc9_onEachFeature,
+            
+                style: geo_json_cbd1902f6d8c0de5f0ded048cdb8bdc9_styler,
+            ...{
+}
+        });
+
+        function geo_json_cbd1902f6d8c0de5f0ded048cdb8bdc9_add (data) {
+            geo_json_cbd1902f6d8c0de5f0ded048cdb8bdc9
+                .addData(data);
+        }
+            geo_json_cbd1902f6d8c0de5f0ded048cdb8bdc9_add({"features": [{"geometry": {"coordinates": [[[73.887799, 18.641245], [73.89164, 18.641448], [73.891661, 18.639049], [73.890159, 18.638399], [73.889086, 18.636874], [73.887348, 18.636224], [73.887091, 18.63972], [73.887799, 18.641245]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_cbd1902f6d8c0de5f0ded048cdb8bdc9.addTo(map_77cb41a7ba41c80c68b3b4934287ada6);
+        
+    
+            var image_overlay_d770d8ff8ee7228d2a8f548b16cb8267 = L.imageOverlay(
+                "data:image/png;base64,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",
+                [[18.636224, 73.887091], [18.641448, 73.891661]],
+                {
+  "opacity": 0.7,
+  "interactive": true,
+}
+            );
+        
+    
+            image_overlay_d770d8ff8ee7228d2a8f548b16cb8267.addTo(map_77cb41a7ba41c80c68b3b4934287ada6);
+        
+    
+            var layer_control_4767199e2d972f47fc68dec14f0b1970_layers = {
+                base_layers : {
+                    "https://mt1.google.com/vt/lyrs=y\u0026x={x}\u0026y={y}\u0026z={z}" : tile_layer_f52cd6b6e04744cdbf39862e854523f9,
+                },
+                overlays :  {
+                    "Selection Area" : geo_json_cbd1902f6d8c0de5f0ded048cdb8bdc9,
+                    "NDVI Layer" : image_overlay_d770d8ff8ee7228d2a8f548b16cb8267,
+                },
+            };
+            let layer_control_4767199e2d972f47fc68dec14f0b1970 = L.control.layers(
+                layer_control_4767199e2d972f47fc68dec14f0b1970_layers.base_layers,
+                layer_control_4767199e2d972f47fc68dec14f0b1970_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_77cb41a7ba41c80c68b3b4934287ada6);
+
+        
+</script>
+</html>

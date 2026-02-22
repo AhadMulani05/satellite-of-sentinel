@@ -1,0 +1,57 @@
+
+    <html>
+    <head>
+        <title>Crop Health Report</title>
+        <style>
+            body { font-family: Arial; padding: 20px; }
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+            th { background-color: #f2f2f2; }
+            .Bad { background-color: #ffd6d6; }
+            .Moderate { background-color: #fff5cc; }
+            .Good { background-color: #d6ffd6; }
+        </style>
+    </head>
+    <body>
+        <h1>🌿 Zone-wise Crop Health Report</h1>
+        <img src="ndvi_20260221_202500.png" alt="NDVI Map" width="600">
+        <table>
+            <tr>
+                <th>Zone</th>
+                <th>NDVI</th>
+                <th>Soil Moisture</th>
+                <th>Rainfall</th>
+                <th>Health</th>
+                <th>Suggestions</th>
+            </tr>
+    
+        <tr class="Good">
+            <td>(0,0)</td>
+            <td>0.515</td>
+            <td>0.38</td>
+            <td>22.1 mm</td>
+            <td>Good</td>
+            <td>
+                <ul>
+                    <li>✅ Maintain current practices.</li><li>🌾 Apply precision fertilizer.</li><li>📅 Plan harvest based on NDVI trends.</li>
+                </ul>
+            </td>
+        </tr>
+        
+        <tr class="Good">
+            <td>(0,10)</td>
+            <td>0.771</td>
+            <td>0.37</td>
+            <td>66.6 mm</td>
+            <td>Good</td>
+            <td>
+                <ul>
+                    <li>✅ Maintain current practices.</li><li>🌾 Apply precision fertilizer.</li><li>📅 Plan harvest based on NDVI trends.</li>
+                </ul>
+            </td>
+        </tr>
+        
+        </table>
+    </body>
+    </html>
+    
